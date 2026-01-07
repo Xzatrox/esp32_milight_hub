@@ -387,7 +387,9 @@ void postConnectSetup() {
   httpServer->onSettingsSaved(applySettings);
   httpServer->onGroupDeleted(onGroupDeleted);
   httpServer->onAbout(aboutHandler);
-  httpServer->on("/description.xml", HTTP_GET, []() { SSDP.schema(httpServer->client()); });
+  httpServer->on("/description.xml", HTTP_GET, []() { 
+    httpServer->send(200, "text/xml", SSDP.getSchema());
+  });
   httpServer->begin();
 
   transitions.addListener(

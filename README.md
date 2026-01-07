@@ -27,26 +27,36 @@ This project is a replacement for the wifi gateway.
 
 ### Wiring Guide
 
-This project technically supports both NRF24L01 and LT8900 radios, but I recommend using an NRF24.  Both modules are SPI devices and should be connected to the standard SPI pins on the ESP8266. See the below diagram for pin connections.
+This project technically supports both NRF24L01 and LT8900 radios, but I recommend using an NRF24.  Both modules are SPI devices and should be connected to the standard SPI pins. See the below diagram for pin connections.
 
 ##### NRF24L01+
 
-[This guide](https://www.mysensors.org/build/connect_radio#nrf24l01+-&-esp8266) details how to connect an NRF24 to an ESP8266. By default GPIO 4 for CE and GPIO 15 for CSN are used, but these can be configured later in the Web UI under Settings -> Hardware.
+Connect the NRF24L01+ radio module to your ESP board using the standard SPI pins. By default GPIO 4 for CE and GPIO 5 for CSN are used on ESP32 (GPIO 15 on ESP8266), but these can be configured later in the Web UI under Settings -> Hardware.
 
 <img src="https://user-images.githubusercontent.com/40266/47967518-67556f00-e05e-11e8-857d-1173a9da955c.png" align="left" width="32%" />
 <img src="https://user-images.githubusercontent.com/40266/47967520-691f3280-e05e-11e8-838a-83706df2edb0.png" align="left" width="22%" />
 
 _Image source: [MySensors.org](https://mysensors.org)_
 
-NodeMCU (Esp8266) | Esp32        | Radio | Color
---------- |--------------|----| --
-GND | GND          | GND | Black        
-3V3 | 3V3          | VCC | Red    
-D2 (GPIO4) | D4 (GPIO4)   | CE | Orange 
-D8 (GPIO15) | D5 (GPIO5)   | CSN/CS | Yellow 
-D5 (GPIO14) | D18 (GPIO18) | SCK | Green 
-D7 (GPIO13) | D23 (GPIO23) | MOSI | Blue  
-D6 (GPIO12) | D19 (GPIO19) | MISO | Violet 
+**Pinout for ESP8266 (NodeMCU/D1 Mini) and ESP32 (AZ-Delivery Dev Kit C V2):**
+
+ESP8266 Pin | ESP32 Pin (AZ-Delivery) | Radio Pin | Color | Notes
+----------- |-------------------------|-----------|-------|-------
+GND | GND | GND | Black | Ground
+3V3 | 3V3 | VCC | Red | 3.3V Power (NRF24 requires 3.3V!)
+D2 (GPIO4) | GPIO4 | CE | Orange | Chip Enable
+D8 (GPIO15) | GPIO5 | CSN/CS | Yellow | Chip Select
+D5 (GPIO14) | GPIO18 (SCK) | SCK | Green | SPI Clock
+D7 (GPIO13) | GPIO23 (MOSI) | MOSI | Blue | SPI Master Out Slave In
+D6 (GPIO12) | GPIO19 (MISO) | MISO | Violet | SPI Master In Slave Out
+
+**Important notes for ESP32 (AZ-Delivery Dev Kit C V2):**
+- The board uses **VSPI** by default (GPIO18=SCK, GPIO23=MOSI, GPIO19=MISO, GPIO5=CS)
+- Default CE pin: **GPIO4** (same as ESP8266 for compatibility)
+- Default CSN pin: **GPIO5** (different from ESP8266's GPIO15)
+- The NRF24L01+ module **must** be powered from 3.3V (not 5V!)
+- Some NRF24 modules draw high current; consider adding a 10µF capacitor between VCC and GND on the radio module
+- Avoid using GPIO 0, 2, 5, 12, 15 during boot if you have pull-up/down requirements (they affect boot mode) 
 
 
 ##### LT8900

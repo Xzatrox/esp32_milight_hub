@@ -63,6 +63,7 @@ public:
   void on(const char* path, HTTPMethod method, THandlerFunction handler);
   void handlePacketSent(uint8_t* packet, const MiLightRemoteConfig& config, const BulbId& bulbId, const JsonObject& result);
   WiFiClient client();
+  void send(int code, const char* contentType, const char* content);
 
 protected:
 

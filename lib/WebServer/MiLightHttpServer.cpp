@@ -156,6 +156,10 @@ WiFiClient MiLightHttpServer::client() {
   return server.client();
 }
 
+void MiLightHttpServer::send(int code, const char* contentType, const char* content) {
+  server.send(code, contentType, content);
+}
+
 void MiLightHttpServer::on(const char *path, HTTPMethod method, THandlerFunction handler) {
   server.on(path, method, handler);
 }
